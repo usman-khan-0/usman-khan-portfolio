@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <!-- Meshroom: mushroom mark on a rounded badge -->
+  <defs>
+    <linearGradient id="meshroomGrad" x1="8" y1="6" x2="58" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#6EE7B7"/>
+      <stop offset="100%" stop-color="#0F766E"/>
+    </linearGradient>
+  </defs>
+  <rect x="6" y="6" width="52" height="52" rx="14" fill="url(#meshroomGrad)"/>
+  <path d="M16 31C16 21 23.5 14 32 14C40.5 14 48 21 48 31C48 32.6 46.8 34 45.2 34H18.8C17.2 34 16 32.6 16 31Z" fill="#FFFFFF"/>
+  <circle cx="26" cy="23.5" r="2.4" fill="#0F766E"/>
+  <circle cx="37" cy="20.5" r="1.8" fill="#0F766E"/>
+  <circle cx="41.5" cy="27.5" r="1.6" fill="#0F766E"/>
+  <path d="M27 35H37L38.5 47C38.8 49.5 37 51 34.5 51H29.5C27 51 25.2 49.5 25.5 47L27 35Z" fill="#FFFFFF"/>
+</svg>
