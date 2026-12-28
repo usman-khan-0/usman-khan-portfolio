@@ -3554,16 +3554,61 @@ footer {
     margin: 0 auto;
 }
 
-/* Hint under a branch number, pointing at its sub-branch below */
-.tree-node-card .node-hint {
-    display: block;
-    margin-top: 0.5rem;
+/* Open/close button for a branch's sub-branch, under the branch number */
+.tree-node-card .tree-node-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: 0.6rem;
+    padding: 0.35rem 0.7rem;
     font-family: var(--font-mono);
     font-size: 0.625rem;
     font-weight: 500;
     letter-spacing: 0.5px;
     text-transform: uppercase;
+    line-height: 1.4;
     color: var(--accent-deep);
+    background: rgba(255, 152, 0, 0.08);
+    border: 1px solid rgba(255, 152, 0, 0.4);
+    border-radius: var(--r-pill);
+    cursor: pointer;
+    transition: background-color var(--dur) var(--ease), border-color var(--dur) var(--ease),
+        transform var(--dur) var(--ease);
+}
+
+.tree-node-card .tree-node-toggle:hover {
+    background: rgba(255, 152, 0, 0.16);
+    border-color: var(--accent-deep);
+    transform: translateY(-1px);
+}
+
+.tree-node-toggle .fa-chevron-down {
+    font-size: 0.55rem;
+    transition: transform var(--dur) var(--ease);
+}
+
+.tree-node-toggle[aria-expanded="true"] .fa-chevron-down {
+    transform: rotate(180deg);
+}
+
+/* Collapsible wrapper around the engineering sub-branch (trunk + panel + trunk) */
+.tree-sub-branch-wrap {
+    display: grid;
+    grid-template-rows: 1fr;
+    transition: grid-template-rows 0.45s var(--ease), opacity var(--dur) var(--ease), visibility 0s;
+}
+
+.tree-sub-branch-wrap-inner {
+    overflow: hidden;
+    min-height: 0;
+}
+
+.tree-sub-branch-wrap.is-collapsed {
+    grid-template-rows: 0fr;
+    opacity: 0;
+    visibility: hidden;
+    transition: grid-template-rows 0.45s var(--ease), opacity var(--dur) var(--ease),
+        visibility 0s linear 0.45s;
 }
 
 /* Sub-branch panel: main engineering projects, under Engineering Projects */
