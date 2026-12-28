@@ -1002,7 +1002,11 @@
                                 <div class="node-icon"><i class="fas fa-cogs"></i></div>
                                 <div class="node-number">17</div>
                                 <div class="node-label">Engineering Projects</div>
-                                <span class="node-hint">Main projects below</span>
+                                <button type="button" class="tree-node-toggle" id="engineeringSubBranchToggle"
+                                    aria-expanded="true" aria-controls="engineeringSubBranch">
+                                    <span class="tree-node-toggle-label">Hide main projects</span>
+                                    <i class="fas fa-chevron-down" aria-hidden="true"></i>
+                                </button>
                             </div>
                         </div>
                         <div class="tree-branch">
@@ -1014,9 +1018,11 @@
                         </div>
                     </div>
 
+                    <!-- SUB-BRANCH: Main projects under Engineering Projects (open/close via the button above) -->
+                    <div class="tree-sub-branch-wrap" id="engineeringSubBranch">
+                        <div class="tree-sub-branch-wrap-inner">
                     <div class="tree-sub-trunk"></div>
 
-                    <!-- SUB-BRANCH: Main projects under Engineering Projects -->
                     <div class="tree-sub-branch">
                         <div class="tree-sub-branch-head">
                             <span class="tree-sub-branch-icon" aria-hidden="true"><i class="fas fa-cogs"></i></span>
@@ -1155,6 +1161,8 @@
                     </div>
 
                     <div class="tree-sub-trunk"></div>
+                        </div>
+                    </div>
 
                     <!-- LEVEL 2: Leaf stats -->
                     <div class="tree-leaves">
@@ -3344,6 +3352,28 @@ Steel Stepped Shaft </p>
             }
         })();
     </script>
+    <script>
+        // Key Highlights — open/close the Engineering Projects sub-branch
+        (function () {
+            var toggle = document.getElementById('engineeringSubBranchToggle');
+            var subBranch = document.getElementById('engineeringSubBranch');
+            if (!toggle || !subBranch) return;
+
+            var label = toggle.querySelector('.tree-node-toggle-label');
+
+            function setSubBranchOpen(open) {
+                toggle.setAttribute('aria-expanded', String(open));
+                subBranch.classList.toggle('is-collapsed', !open);
+                subBranch.inert = !open;
+                if (label) label.textContent = open ? 'Hide main projects' : 'Show main projects';
+            }
+
+            toggle.addEventListener('click', function () {
+                setSubBranchOpen(toggle.getAttribute('aria-expanded') !== 'true');
+            });
+        })();
+    </script>
+
     <!-- Back to top -->
     <button class="scroll-top" id="scrollTop" type="button" aria-label="Back to top">
         <i class="fas fa-arrow-up" aria-hidden="true"></i>
