@@ -3554,6 +3554,180 @@ footer {
     margin: 0 auto;
 }
 
+/* Hint under a branch number, pointing at its sub-branch below */
+.tree-node-card .node-hint {
+    display: block;
+    margin-top: 0.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: var(--accent-deep);
+}
+
+/* Sub-branch panel: main engineering projects, under Engineering Projects */
+.tree-sub-branch {
+    background: linear-gradient(180deg, var(--surface-2) 0%, var(--surface) 100%);
+    border: 1px solid var(--line);
+    border-radius: var(--r-md);
+    box-shadow: var(--shadow-sm);
+    padding: 1.25rem;
+    position: relative;
+    overflow: hidden;
+    text-align: left;
+}
+
+.tree-sub-branch::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #ff9800, var(--primary-light));
+    opacity: 0.8;
+}
+
+.tree-sub-branch-head {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.tree-sub-branch-icon {
+    width: 44px;
+    height: 44px;
+    flex: 0 0 auto;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+    color: var(--accent-deep);
+    background: rgba(255, 152, 0, 0.12);
+    border: 1px solid rgba(255, 152, 0, 0.35);
+}
+
+.tree-sub-branch-text {
+    flex: 1 1 260px;
+    min-width: 0;
+}
+
+.tree-sub-branch-text h3 {
+    font-family: var(--font-display);
+    font-size: 1.125rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.3;
+    color: var(--text);
+    margin: 0 0 0.15rem;
+}
+
+.tree-sub-branch-text p {
+    color: var(--text-muted);
+    font-size: var(--fs-xs);
+    line-height: 1.5;
+    margin: 0;
+}
+
+.tree-sub-branch-link {
+    margin-left: auto;
+    padding: 0.55rem 1rem;
+    font-size: var(--fs-xs);
+    gap: 0.5rem;
+}
+
+.engineering-main-projects {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+}
+
+.engineering-main-projects li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r-sm);
+    padding: 0.75rem 0.85rem;
+    transition: transform var(--dur) var(--ease), border-color var(--dur) var(--ease),
+        box-shadow var(--dur) var(--ease);
+}
+
+.engineering-main-projects li:hover {
+    border-color: var(--brand-line);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.engineering-main-index {
+    flex: 0 0 auto;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--accent-deep);
+    background: rgba(255, 152, 0, 0.1);
+    border: 1px solid rgba(255, 152, 0, 0.35);
+    border-radius: var(--r-pill);
+    padding: 0.15rem 0.45rem;
+}
+
+.engineering-main-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    min-width: 0;
+}
+
+.engineering-main-name {
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--text);
+}
+
+.engineering-main-tag {
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    line-height: 1.4;
+    color: var(--text-muted);
+}
+
+@media (max-width: 768px) {
+    .tree-sub-branch {
+        padding: 1rem;
+    }
+
+    .engineering-main-projects {
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    }
+}
+
+@media (max-width: 480px) {
+    .tree-sub-branch-head {
+        align-items: flex-start;
+    }
+
+    .tree-sub-branch-link {
+        margin-left: 0;
+    }
+
+    .engineering-main-projects {
+        grid-template-columns: 1fr;
+    }
+}
+
 /* Leaf nodes row */
 .tree-leaves {
     display: flex;
